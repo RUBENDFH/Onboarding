@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Onboarding — Programa Salva tu matrimonio</title>
+  <style>
+    :root {
+      --bg-dark: #070738;
+      --bg-page: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-page) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--card-border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 88px;
+      text-align: right;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #070738;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+      color: #070738;
+    }
+
+    .section-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .section-header h2 {
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #0f172a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .item:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item label {
+      cursor: pointer;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .item.checked label {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .notes-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+
+    .notes-card h2 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: #070738;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, .section-card, .notes-card {
+        background: #fff;
+        color: #000;
+        border: 1px solid #ccc;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .controls, .toast { display: none; }
+      .section-header h2, .notes-card h2, .progress-text { color: #070738; }
+      .item label { color: #000; }
+      textarea { background: #fff; color: #000; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Checklist Onboarding — Programa Salva tu matrimonio</h1>
+      <p>Tu progreso se guarda automáticamente en este navegador para que puedas usarlo en vivo durante cada sesión.</p>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">0 / 22 (0%)</div>
+      </div>
+      <div class="controls">
+        <button class="primary" onclick="copyReport()">Copiar resumen</button>
+        <button onclick="window.print()">Imprimir / PDF</button>
+        <button onclick="resetChecklist()">Reiniciar sesión</button>
+      </div>
+    </header>
+
+    <main id="checklistContainer"></main>
+
+    <section class="notes-card">
+      <h2>Notas de la sesión (asistentes, horarios elegidos, pendientes)</h2>
+      <textarea id="sessionNotes" placeholder="Escribe aquí nombres, modalidad, horario grupal elegido o pendientes para el CRM..."></textarea>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Resumen copiado al portapapeles</div>
+
+  <script>
+    const STORAGE_KEY = 'onboarding_stm_checklist_v1';
+    const NOTES_KEY = 'onboarding_stm_notes_v1';
+
+    const sections = [
+      {
+        title: '1. Preparación previa',
+        items: [
+          { id: '1', label: 'Verificar lista de asistentes y modalidad (contado 3 meses vs. mensual; solo WhatsApp vs. grupal)' },
+          { id: '2', label: 'Abrir el archivo de horarios y cupos de mentores para sesiones grupales' },
+          { id: '3', label: 'Tener listos los enlaces de descarga de Circle (App Store y Google Play)' }
+        ]
+      },
+      {
+        title: '2. Inicio y zonas horarias',
+        items: [
+          { id: '4', label: 'Pedir nombre y ciudad/país a cada asistente y confirmar zonas horarias (ref. Miami/Bogotá)' },
+          { id: '5', label: 'Indicar cómo activar el micrófono si hay problemas de audio' }
+        ]
+      },
+      {
+        title: '3. Plataforma y cursos',
+        items: [
+          { id: '6', label: 'Advertir que la vista en PC difiere del celular; guiarse por nombres de menús' },
+          { id: '7', label: 'Recomendar la app Circle (mismo usuario y contraseña, sin crear cuenta nueva)' },
+          { id: '8', label: 'Presentar los 3 cursos: Salva tu matrimonio (Mes 1), Inteligencia emocional (Mes 2) y TREC (Mes 3)' },
+          { id: '9', label: 'Confirmar vigencia de Desafío de los 12 días y Primeros pasos; aclarar acceso total del mentor' },
+          { id: '10', label: 'Explicar desbloqueo por pago (contado vs. mensual) y aclarar homonimia curso vs. programa' }
+        ]
+      },
+      {
+        title: '4. 4 reglas pedagógicas',
+        items: [
+          { id: '11', label: 'Regla 1: Máximo 30 min/día (no mínimo); avisar que el vídeo antiguo de "ver todo con ansiedad" se da de baja' },
+          { id: '12', label: 'Regla 2: Bloques con fecha/hora de desbloqueo (no se abren individualmente; repasar o ver extras)' },
+          { id: '13', label: 'Regla 3: Avanzar a Inteligencia emocional y TREC al habilitarse (sin descuidar repasos)' },
+          { id: '14', label: 'Regla 4: Tomar apuntes en cuaderno/libreta para filtrar lo relevante' }
+        ]
+      },
+      {
+        title: '5. Espacios nuevos',
+        items: [
+          { id: '15', label: 'Meditaciones guiadas (8 audios, 5–8.5 min): escuchar las 8, elegir 1–3 y repetir a diario (3–4 semanas)' },
+          { id: '16', label: 'Sesiones temáticas (25–26 grabaciones on-demand, sin orden obligatorio; aclaración: 30 min no aplica aquí)' },
+          { id: '17', label: 'Mencionar Inspiración, Voz de valiente y pódcast Ni príncipes ni azules' }
+        ]
+      },
+      {
+        title: '6. Mentoría por WhatsApp',
+        items: [
+          { id: '18', label: 'Aclarar que el mentor es humano (no bot/IA), mismo número de WhatsApp (CRM) y chat privado al asignar' },
+          { id: '19', label: 'Pedir audios cortos (3–4 min); explicar horarios laborales, tope 24 h y domingos sin respuesta' },
+          { id: '20', label: 'Aclarar cobro automático mensual con tarjeta y aviso previo para pausar/cancelar' }
+        ]
+      },
+      {
+        title: '7. Cierre y modalidad grupal',
+        items: [
+          { id: '21', label: 'Despedir a modalidad solo WhatsApp; quedarse con el grupo para asignar horario/mentor y grupo de WhatsApp' },
+          { id: '22', label: 'Enviar informe al CRM, compartir link de Circle (iOS) y confirmar mentores por WhatsApp' }
+        ]
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const container = document.getElementById('checklistContainer');
+    const notesEl = document.getElementById('sessionNotes');
+    notesEl.value = localStorage.getItem(NOTES_KEY) || '';
+
+    notesEl.addEventListener('input', () => {
+      localStorage.setItem(NOTES_KEY, notesEl.value);
+    });
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function updateProgress() {
+      let total = 0;
+      let done = 0;
+
+      sections.forEach((sec, idx) => {
+        let secDone = 0;
+        sec.items.forEach(item => {
+          total++;
+          if (state[item.id]) {
+            done++;
+            secDone++;
+          }
+        });
+        const badge = document.getElementById(`sec-count-${idx}`);
+        if (badge) badge.textContent = `${secDone} / ${sec.items.length}`;
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${done} / ${total} (${pct}%)`;
+    }
+
+    function render() {
+      container.innerHTML = '';
+      sections.forEach((sec, idx) => {
+        const card = document.createElement('section');
+        card.className = 'section-card';
+
+        const header = document.createElement('div');
+        header.className = 'section-header';
+        header.innerHTML = `<h2>${sec.title}</h2><span class="section-count" id="sec-count-${idx}">0 / ${sec.items.length}</span>`;
+        card.appendChild(header);
+
+        sec.items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'item' + (state[item.id] ? ' checked' : '');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.id = `item-${item.id}`;
+          cb.checked = !!state[item.id];
+
+          const lbl = document.createElement('label');
+          lbl.htmlFor = cb.id;
+          lbl.textContent = item.label;
+
+          cb.addEventListener('change', () => {
+            state[item.id] = cb.checked;
+            row.classList.toggle('checked', cb.checked);
+            saveState();
+            updateProgress();
+          });
+
+          row.appendChild(cb);
+          row.appendChild(lbl);
+          card.appendChild(row);
+        });
+
+        container.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    function resetChecklist() {
+      if (!confirm('¿Reiniciar todas las casillas y notas para una nueva sesión?')) return;
+      state = {};
+      notesEl.value = '';
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(NOTES_KEY);
+      render();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function copyReport() {
+      let text = 'Checklist Onboarding — Programa Salva tu matrimonio\n';
+      sections.forEach(sec => {
+        text += `\n${sec.title}\n`;
+        sec.items.forEach(item => {
+          text += `${state[item.id] ? '[x]' : '[ ]'} ${item.label}\n`;
+        });
+      });
+      if (notesEl.value.trim()) {
+        text += `\nNotas de la sesión:\n${notesEl.value.trim()}\n`;
+      }
+      navigator.clipboard.writeText(text).then(() => showToast('Resumen copiado al portapapeles'));
+    }
+
+    render();
+  </script>
+</body>
+</html>
